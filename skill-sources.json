@@ -559,6 +559,11 @@
       "path": "skills/.curated/hatch-pet"
     },
     {
+      "name": "hf-cli",
+      "source": "huggingface-skills",
+      "path": "skills/hf-cli"
+    },
+    {
       "name": "idea-refine",
       "source": "addyosmani-agent-skills",
       "path": "skills/idea-refine"

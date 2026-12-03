@@ -114,6 +114,11 @@
       "path": ".agents/skills/api-design"
     },
     {
+      "name": "api-gateway-backend-security-and-rate-limiting",
+      "source": "google-skills",
+      "path": "skills/cloud/api-gateway-backend-security-and-rate-limiting"
+    },
+    {
       "name": "article-writing",
       "source": "ecc",
       "path": ".agents/skills/article-writing"

@@ -249,6 +249,11 @@
       "path": "skills/cloud/cloud-monitoring-alert-configuration"
     },
     {
+      "name": "cloud-monitoring-promql-query",
+      "source": "google-skills",
+      "path": "skills/cloud/cloud-monitoring-promql-query"
+    },
+    {
       "name": "cloudflare-deploy",
       "source": "openai-skills",
       "path": "skills/.curated/cloudflare-deploy"

@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CATALOG="$ROOT/skills"
 BACKUP_ROOT="${SKILLS_BACKUP_ROOT:-$HOME/.local/state/kairosci-skills-backup/$(date +%Y%m%d-%H%M%S)}"
 
-python3 "$ROOT/scripts/validate_portability.py" "$CATALOG" --expected-count 150
+python3 "$ROOT/scripts/validate_portability.py" "$CATALOG" --expected-count 200
 
 # Shared Agent Skills path plus native global discovery paths.
 targets=(
@@ -39,7 +39,7 @@ for target in "${targets[@]}"; do
   done < <(find "$CATALOG" -mindepth 2 -maxdepth 2 -type f -name SKILL.md -print0 | sort -z | xargs -0 -n1 dirname -z)
 done
 
-echo "Installed 150 linked skills from $CATALOG."
+echo "Installed 200 linked skills from $CATALOG."
 if [[ -d "$BACKUP_ROOT" ]]; then
   echo "Previous skill folders backed up under $BACKUP_ROOT"
 fi

@@ -22,3 +22,9 @@
 	path = sources/anthropic-skills
 	url = https://github.com/anthropics/skills.git
 	branch = main
+[submodule "sources/google-skills"]
+	path = sources/google-skills
+	url = https://github.com/google/skills.git
+[submodule "sources/huggingface-skills"]
+	path = sources/huggingface-skills
+	url = https://github.com/huggingface/skills.git

@@ -1,6 +1,6 @@
 # Kairosci Agent Skills
 
-Private catalog of 150 portable Agent Skills, normalized from six upstream Git repositories. The shared `skills/<name>/SKILL.md` format follows the open Agent Skills convention and is designed to work across Codex, OpenCode, Antigravity, Claude Code, Mistral Vibe, and compatible clients.
+Private catalog of 200 portable Agent Skills, normalized from six upstream Git repositories. The shared `skills/<name>/SKILL.md` format follows the open Agent Skills convention and is designed to work across Codex, OpenCode, Antigravity, Claude Code, Mistral Vibe, and compatible clients.
 
 ## Install and update
 
@@ -21,7 +21,7 @@ Upstreams are Git submodules under `sources/`. Git pins each complete upstream r
 ## Validate
 
 ```bash
-python3 scripts/validate_portability.py skills --expected-count 150
+python3 scripts/validate_portability.py skills --expected-count 200
 python3 tests/test_portability.py
 ```
 

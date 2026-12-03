@@ -13,8 +13,8 @@ if [[ "$MODE" == "--latest" ]]; then
 else
   git -C "$ROOT" submodule update --init --recursive
 fi
-python3 "$ROOT/scripts/sync_skills.py" --root "$ROOT" --expected-count 150
-python3 "$ROOT/scripts/validate_portability.py" "$ROOT/skills" --expected-count 150
+python3 "$ROOT/scripts/sync_skills.py" --root "$ROOT" --expected-count 200
+python3 "$ROOT/scripts/validate_portability.py" "$ROOT/skills" --expected-count 200
 "$ROOT/scripts/install-skills.sh"
 
 echo "Submodule pins and all local skill links are up to date. Review and commit skill-sources.json and gitlink changes to record this update."

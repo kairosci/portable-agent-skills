@@ -36,6 +36,20 @@
       "url": "https://github.com/anthropics/skills.git",
       "branch": "main",
       "commit": "6e83444ffacecd38b93d1be8381967de84a427f6"
+    },
+    "google-skills": {
+      "name": "Google Agent Skills",
+      "path": "sources/google-skills",
+      "url": "https://github.com/google/skills.git",
+      "branch": "main",
+      "commit": "070438eb823484675d5a01b82fe2f5f7c042dd2a"
+    },
+    "huggingface-skills": {
+      "name": "Hugging Face Agent Skills",
+      "path": "sources/huggingface-skills",
+      "url": "https://github.com/huggingface/skills.git",
+      "branch": "main",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2"
     }
   },
   "skills": [

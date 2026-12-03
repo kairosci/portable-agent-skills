@@ -1,6 +1,6 @@
 # Skill sources
 
-Catalog of 150 selected skills from 6 pinned upstream repositories.
+Catalog of 150 selected skills from 8 pinned upstream repositories.
 
 The full upstream repositories are tracked as Git submodules. Each skill maps to one upstream path; commits below are the checked-out pins. Run `./scripts/update-skills.sh --latest` to advance sources and regenerate the portable catalog.
 
@@ -45,3 +45,17 @@ The full upstream repositories are tracked as Git submodules. Each skill maps to
 - Submodule: `sources/anthropic-skills`
 - Pinned commit: `6e83444ffacecd38b93d1be8381967de84a427f6`
 - Selected skills (15): `algorithmic-art` (`skills/algorithmic-art`), `brand-guidelines` (`skills/brand-guidelines`), `canvas-design` (`skills/canvas-design`), `claude-api` (`skills/claude-api`), `doc-coauthoring` (`skills/doc-coauthoring`), `docx` (`skills/docx`), `frontend-design` (`skills/frontend-design`), `internal-comms` (`skills/internal-comms`), `mcp-builder` (`skills/mcp-builder`), `pptx` (`skills/pptx`), `slack-gif-creator` (`skills/slack-gif-creator`), `theme-factory` (`skills/theme-factory`), `web-artifacts-builder` (`skills/web-artifacts-builder`), `webapp-testing` (`skills/webapp-testing`), `xlsx` (`skills/xlsx`)
+
+## Google Agent Skills
+
+- Repository: https://github.com/google/skills.git
+- Submodule: `sources/google-skills`
+- Pinned commit: `070438eb823484675d5a01b82fe2f5f7c042dd2a`
+- Selected skills (0): none yet
+
+## Hugging Face Agent Skills
+
+- Repository: https://github.com/huggingface/skills.git
+- Submodule: `sources/huggingface-skills`
+- Pinned commit: `b76dfd959d2b2efdd4ccd385df702a962b659cf2`
+- Selected skills (0): none yet

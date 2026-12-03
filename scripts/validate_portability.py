@@ -77,7 +77,7 @@ def audit_skill(skill_dir: Path) -> list[str]:
     return findings
 
 
-def audit_catalog(root: Path, expected_count: int = 150) -> list[str]:
+def audit_catalog(root: Path, expected_count: int = 200) -> list[str]:
     if not root.is_dir():
         return [f"{root}: catalog directory does not exist"]
     skill_dirs = sorted(path for path in root.iterdir() if path.is_dir() and (path / "SKILL.md").is_file())
@@ -92,7 +92,7 @@ def audit_catalog(root: Path, expected_count: int = 150) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", nargs="?", type=Path, default=Path("skills"))
-    parser.add_argument("--expected-count", type=int, default=150)
+    parser.add_argument("--expected-count", type=int, default=200)
     args = parser.parse_args()
     findings = audit_catalog(args.root, expected_count=args.expected_count)
     if findings:

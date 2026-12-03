@@ -88,7 +88,7 @@ Check whether a skill can be discovered and followed by clients that implement t
 From the repository root, run:
 
 ```bash
-python3 scripts/validate_portability.py skills --expected-count 150
+python3 scripts/validate_portability.py skills --expected-count 200
 ```
 
 Review every finding. Keep `SKILL.md` frontmatter within the Agent Skills fields, use a `name` that matches its directory, and make any external tool or service dependency explicit. Provider-specific files may be retained as optional adapters when the portable skill body does not depend on them.
@@ -254,7 +254,7 @@ def _normalize_body(body: str, skill_name: str) -> str:
     return body
 
 
-def sync_catalog(repo_root: Path, manifest_path: Path, expected_count: int = 150) -> int:
+def sync_catalog(repo_root: Path, manifest_path: Path, expected_count: int = 200) -> int:
     repo_root = repo_root.resolve()
     manifest_path = manifest_path.resolve()
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -325,7 +325,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--manifest", type=Path, default=None)
-    parser.add_argument("--expected-count", type=int, default=150)
+    parser.add_argument("--expected-count", type=int, default=200)
     args = parser.parse_args()
     manifest = args.manifest or (args.root / "skill-sources.json")
     count = sync_catalog(args.root, manifest, expected_count=args.expected_count)

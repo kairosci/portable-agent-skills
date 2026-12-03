@@ -29,6 +29,12 @@ def load_profiles():
             raise ValueError(f"profile {profile!r} references unknown skills: {', '.join(sorted(unknown))}")
     if "software-development" not in data or "all" not in data or data["all"] != ["*"]:
         raise ValueError("profiles must include 'software-development' and an 'all' profile set to ['*']")
+    if not set(data.get("security", [])) <= set(data["software-development"]):
+        raise ValueError("the default software-development profile must include every security skill")
+    if data.get("developer") != data["software-development"]:
+        raise ValueError("the developer group must match software-development, including security")
+    if not set(data.get("design", [])) <= set(data.get("creative", [])):
+        raise ValueError("the design group must be contained in creative")
     return data, catalog_names
 
 

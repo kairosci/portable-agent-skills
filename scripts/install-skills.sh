@@ -3,8 +3,8 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CATALOG="$ROOT/skills"
-PROFILE_STATE="$HOME/.config/kairosci-skills/profile"
-BACKUP_ROOT="${SKILLS_BACKUP_ROOT:-$HOME/.local/state/kairosci-skills-backup/$(date +%Y%m%d-%H%M%S)}"
+PROFILE_STATE="$HOME/.config/agent-skills/profile"
+BACKUP_ROOT="${SKILLS_BACKUP_ROOT:-$HOME/.local/state/agent-skills-backup/$(date +%Y%m%d-%H%M%S)}"
 
 profile="${SKILLS_PROFILE:-}"
 while (($#)); do
@@ -19,7 +19,7 @@ while (($#)); do
       exit 0
       ;;
     -h|--help)
-      echo "Usage: $0 [--profile core[,cloud-ai[,creative]|all]] [--list-profiles]"
+      echo "Usage: $0 [--profile software-development[,design[,cloud,...]]|all] [--list-profiles]"
       exit 0
       ;;
     *)
@@ -38,12 +38,8 @@ mapfile -t selected_skills <<< "$selected_output"
 
 python3 "$ROOT/scripts/validate_portability.py" "$CATALOG" --expected-count 200
 
-if ! command -v mise >/dev/null 2>&1; then
-  echo "mise is required to discover installed agent runtimes." >&2
-  exit 1
-fi
-
-mapfile -t detection < <(mise ls --installed --json | python3 -c '
+if command -v mise >/dev/null 2>&1; then
+  mapfile -t detection < <(mise ls --installed --json | python3 -c '
 import json, sys
 packages = json.load(sys.stdin)
 mapping = {
@@ -64,10 +60,9 @@ for package in sorted(packages):
             print(f"{name}\t{path}")
             seen.add(path)
 ')
-
-if ((${#detection[@]} == 0)); then
-  echo "mise found no supported installed agent runtimes." >&2
-  exit 1
+else
+  detection=()
+  echo "mise is unavailable; installing the selected group in the shared agent skill cache."
 fi
 
 targets=()
@@ -79,6 +74,11 @@ for item in "${detection[@]}"; do
   active_paths+=("$HOME/$relative_path")
   echo "Detected $name with mise; installing to $HOME/$relative_path"
 done
+if ((${#targets[@]} == 0)); then
+  targets+=("$HOME/.agents/skills")
+  active_paths+=("$HOME/.agents/skills")
+  echo "No supported mise runtime was detected; installing the profile in the shared Agent Skills directory."
+fi
 
 # Remove previously generated links from discovery roots that would make a
 # shared Agent Skills client load the same entry more than once.
@@ -115,6 +115,7 @@ stale_roots = [Path(value) for value in sys.argv[stale_start:stale_start + stale
 selected_names = set(sys.argv[stale_start + stale_count:])
 all_skills = {path.parent.name: path.parent.resolve() for path in catalog.glob("*/SKILL.md")}
 skills = {name: all_skills[name] for name in selected_names}
+active_root = Path.home() / ".config" / "agent-skills" / "active"
 
 for root in stale_roots:
     for link in root.iterdir():
@@ -140,10 +141,23 @@ for target in targets:
                 raise SystemExit(f"Refusing to replace unrelated path: {link}")
         link.symlink_to(skill, target_is_directory=True)
 
-print(f"Installed profile '{profile}' ({len(skills)} skills) into {len(targets)} mise-detected agent skill directories.")
+active_root.mkdir(parents=True, exist_ok=True)
+for link in active_root.iterdir():
+    if link.is_symlink() and link.resolve(strict=False).parent == catalog and link.name not in skills:
+        link.unlink()
+for name, skill in sorted(skills.items()):
+    link = active_root / name
+    if link.is_symlink() and link.resolve(strict=False) == skill:
+        continue
+    if link.exists() or link.is_symlink():
+        raise SystemExit(f"Refusing to replace unrelated active skill path: {link}")
+    link.symlink_to(skill, target_is_directory=True)
+
+print(f"Activated profile '{profile}' ({len(skills)} skills) in the shared agent cache and {len(targets)} mise-detected agent directories.")
 if backup_root.exists():
     print(f"Previous skill folders backed up under {backup_root}")
 PY_INSTALL
 
 mkdir -p "$(dirname "$PROFILE_STATE")"
 printf '%s\n' "$profile" > "$PROFILE_STATE"
+"$ROOT/scripts/install-on-plugin.sh"

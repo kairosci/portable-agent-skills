@@ -1,35 +1,27 @@
-# Agent-agnostic skills design
+# Agent skills catalog
 
-## Intent
+## Purpose
 
-Make the private `kairosci/skills` catalog contain exactly 150 usable Agent Skills, keep upstream repositories as Git submodules, and make the same checked-out skill content available to Codex, OpenCode, Antigravity (`agy`), Claude Code, Mistral Vibe, and other Agent Skills clients.
+Maintain a private catalog of 200 portable Agent Skills, keep each upstream repository pinned as a Git submodule, and make selected groups available to coding agents without loading the full catalog by default.
 
-## Requirements
+## Structure
 
-- Each catalog entry is a directory with a `SKILL.md` using the portable Agent Skills fields and format.
-- The catalog count is exactly 150, including 15 additions from Anthropic's open skills collection.
-- Upstream collections are pinned as submodules. One submodule represents one upstream repository because Git submodules pin repositories, not subdirectories.
-- A repeatable update command refreshes submodule pins, rebuilds the canonical catalog, validates it, and updates local runtime links.
-- Tool-specific workflows check actual session capabilities, map equivalent tools where possible, and report unavailable integrations honestly.
-- Local links point to the canonical catalog so updates in the checkout become active without maintaining separate copies per runtime.
-- Keep upstream attribution and source commit/path for every skill.
+The `sources/` directory contains one submodule per upstream repository. Git submodules pin repositories, not individual folders, so `skill-sources.json` maps each of the 200 skill names to its source folder and pinned commit. `scripts/sync_skills.py` creates the normalized `skills/` catalog from those mappings and applies the shared runtime-capability guidance.
 
-## Architecture
+Each skill uses the open `SKILL.md` format. Its instructions can describe a workflow, but cannot supply tools, permissions, credentials, or integrations that the active agent does not expose. Workflows must use the active runtime's available capabilities, choose a supported equivalent, or state the exact limitation.
 
-Use a private superproject with source repositories under `sources/`, a JSON manifest mapping each skill to a source subdirectory, and a canonical `skills/` catalog generated from those pinned sources. The sync process applies a small portability normalization to frontmatter and adds a shared cross-agent execution contract. Runtime setup links the canonical catalog into each host's documented global skills location; Codex's existing `.system` and Omarchy entries remain intact.
+## Installation and updates
 
-## Portability boundary
+The default `software-development` profile contains 43 skills, including security. Optional profiles add design, cloud, data and AI, research, documents, integrations, product, or creative workflows. Profiles are additive and resolve to one set of skill links, so overlapping groups do not create duplicate paths.
 
-The Agent Skills format standardizes discovery files and metadata; it cannot provide connectors, permissions, desktop access, credentials, or CLI programs that a host does not have. Skills must map requested actions to capabilities available in the active runtime, use an equivalent or fallback when possible, and stop with a precise limitation when a required capability is absent.
+The installer uses mise to find native skill directories. It also maintains a shared active cache and the `skills-on` command, which Omarchy exposes through the common `~/.agents/AGENTS.md` instructions. Agents without native Agent Skills discovery can read only the matching active `SKILL.md` when a task needs it.
 
-## Approaches considered
+`scripts/update-skills.sh --latest` advances upstream pins, rebuilds and validates the catalog, and refreshes the selected profile. The scheduled GitHub workflow opens a review pull request; it never pushes upstream changes directly to `main`.
 
-- **One submodule for each skill:** unavailable for skills stored as subdirectories of collection repositories; submodules can point only to repository commits.
-- **One submodule per upstream repository plus generated canonical catalog:** chosen because it preserves upstream provenance, supports exact pinned versions, allows portable overlays, and can link one live catalog into each runtime.
-- **Vendored copies only:** rejected because upstream pins and update provenance would be lost.
+## Repository invariants
 
-## Scope decisions
-
-- The 15 additions are portable task skills from `anthropics/skills`; provider-branded examples will be generalized where they describe an AI host rather than the task's subject matter.
-- Provider-specific files such as `agents/openai.yaml` remain optional extensions and do not control the portable `SKILL.md` behavior.
-- Updates are explicit through one script; the linked local installation reflects those updates immediately. No background polling or automatic pushing is configured.
+- The catalog contains exactly 200 skills.
+- Every catalog skill maps to one pinned source folder in a registered submodule.
+- Every skill passes the portable frontmatter and runtime-capability checks.
+- The default development profile includes every skill in the security profile.
+- Profile selection never removes the source-pinned catalog; it controls only active links and the shared cache.

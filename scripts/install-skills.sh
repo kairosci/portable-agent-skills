@@ -3,7 +3,38 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CATALOG="$ROOT/skills"
+PROFILE_STATE="$HOME/.config/kairosci-skills/profile"
 BACKUP_ROOT="${SKILLS_BACKUP_ROOT:-$HOME/.local/state/kairosci-skills-backup/$(date +%Y%m%d-%H%M%S)}"
+
+profile="${SKILLS_PROFILE:-}"
+while (($#)); do
+  case "$1" in
+    --profile)
+      [[ $# -ge 2 ]] || { echo "--profile requires a value" >&2; exit 2; }
+      profile="$2"
+      shift 2
+      ;;
+    --list-profiles)
+      python3 "$ROOT/scripts/validate_profiles.py" --list
+      exit 0
+      ;;
+    -h|--help)
+      echo "Usage: $0 [--profile core[,cloud-ai[,creative]|all]] [--list-profiles]"
+      exit 0
+      ;;
+    *)
+      echo "Unknown option: $1" >&2
+      exit 2
+      ;;
+  esac
+done
+
+if [[ -z "$profile" && -f "$PROFILE_STATE" ]]; then
+  profile="$(<"$PROFILE_STATE")"
+fi
+profile="${profile:-software-development}"
+selected_output="$(python3 "$ROOT/scripts/validate_profiles.py" --select "$profile")"
+mapfile -t selected_skills <<< "$selected_output"
 
 python3 "$ROOT/scripts/validate_portability.py" "$CATALOG" --expected-count 200
 
@@ -67,17 +98,23 @@ for target in "${stale_targets[@]}"; do
   fi
 done
 
-python3 - "$CATALOG" "$BACKUP_ROOT" "${#targets[@]}" "${targets[@]}" "${stale_roots[@]}" <<'PY_INSTALL'
+python3 - "$CATALOG" "$BACKUP_ROOT" "$profile" "${#targets[@]}" "${#stale_roots[@]}" "${targets[@]}" "${stale_roots[@]}" "${selected_skills[@]}" <<'PY_INSTALL'
 from pathlib import Path
 import shutil
 import sys
 
 catalog = Path(sys.argv[1]).resolve()
 backup_root = Path(sys.argv[2])
-target_count = int(sys.argv[3])
-targets = [Path(value) for value in sys.argv[4:4 + target_count]]
-stale_roots = [Path(value) for value in sys.argv[4 + target_count:]]
-skills = sorted(path.parent for path in catalog.glob("*/SKILL.md"))
+profile = sys.argv[3]
+target_count = int(sys.argv[4])
+stale_count = int(sys.argv[5])
+targets_start = 6
+targets = [Path(value) for value in sys.argv[targets_start:targets_start + target_count]]
+stale_start = targets_start + target_count
+stale_roots = [Path(value) for value in sys.argv[stale_start:stale_start + stale_count]]
+selected_names = set(sys.argv[stale_start + stale_count:])
+all_skills = {path.parent.name: path.parent.resolve() for path in catalog.glob("*/SKILL.md")}
+skills = {name: all_skills[name] for name in selected_names}
 
 for root in stale_roots:
     for link in root.iterdir():
@@ -86,8 +123,12 @@ for root in stale_roots:
 
 for target in targets:
     target.mkdir(parents=True, exist_ok=True)
-    for skill in skills:
-        link = target / skill.name
+    for link in target.iterdir():
+        if link.is_symlink() and link.resolve(strict=False).parent == catalog:
+            if link.name not in skills:
+                link.unlink()
+    for name, skill in sorted(skills.items()):
+        link = target / name
         if link.is_symlink() and link.resolve(strict=False) == skill.resolve():
             continue
         if link.exists() or link.is_symlink():
@@ -99,7 +140,10 @@ for target in targets:
                 raise SystemExit(f"Refusing to replace unrelated path: {link}")
         link.symlink_to(skill, target_is_directory=True)
 
-print(f"Installed {len(skills)} skills into {len(targets)} mise-detected agent skill directories.")
+print(f"Installed profile '{profile}' ({len(skills)} skills) into {len(targets)} mise-detected agent skill directories.")
 if backup_root.exists():
     print(f"Previous skill folders backed up under {backup_root}")
 PY_INSTALL
+
+mkdir -p "$(dirname "$PROFILE_STATE")"
+printf '%s\n' "$profile" > "$PROFILE_STATE"

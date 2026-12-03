@@ -619,6 +619,11 @@
       "path": "skills/huggingface-papers"
     },
     {
+      "name": "huggingface-spaces",
+      "source": "huggingface-skills",
+      "path": "skills/huggingface-spaces"
+    },
+    {
       "name": "idea-refine",
       "source": "addyosmani-agent-skills",
       "path": "skills/idea-refine"

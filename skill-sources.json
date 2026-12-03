@@ -599,6 +599,11 @@
       "path": "skills/hf-mem"
     },
     {
+      "name": "huggingface-datasets",
+      "source": "huggingface-skills",
+      "path": "skills/huggingface-datasets"
+    },
+    {
       "name": "idea-refine",
       "source": "addyosmani-agent-skills",
       "path": "skills/idea-refine"

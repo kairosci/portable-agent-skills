@@ -79,6 +79,11 @@
       "path": "skills/cloud/agent-platform-inference"
     },
     {
+      "name": "agent-platform-rag-engine-management",
+      "source": "google-skills",
+      "path": "skills/cloud/agent-platform-rag-engine-management"
+    },
+    {
       "name": "agent-sort",
       "source": "ecc",
       "path": ".agents/skills/agent-sort"

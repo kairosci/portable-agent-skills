@@ -539,6 +539,11 @@
       "path": "skills/cloud/google-cloud-recipe-onboarding"
     },
     {
+      "name": "google-cloud-scc-remediation",
+      "source": "google-skills",
+      "path": "skills/cloud/google-cloud-scc-remediation"
+    },
+    {
       "name": "google-cloud-storage-basics",
       "source": "google-skills",
       "path": "skills/cloud/google-cloud-storage-basics"

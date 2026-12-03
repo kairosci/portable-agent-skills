@@ -239,6 +239,11 @@
       "path": "skills/cloud/cloud-build-basics"
     },
     {
+      "name": "cloud-logging-query-generation",
+      "source": "google-skills",
+      "path": "skills/cloud/cloud-logging-query-generation"
+    },
+    {
       "name": "cloudflare-deploy",
       "source": "openai-skills",
       "path": "skills/.curated/cloudflare-deploy"

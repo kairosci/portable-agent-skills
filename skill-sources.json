@@ -624,6 +624,11 @@
       "path": "skills/huggingface-spaces"
     },
     {
+      "name": "huggingface-trackio",
+      "source": "huggingface-skills",
+      "path": "skills/huggingface-trackio"
+    },
+    {
       "name": "idea-refine",
       "source": "addyosmani-agent-skills",
       "path": "skills/idea-refine"

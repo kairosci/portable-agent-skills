@@ -69,6 +69,11 @@
       "path": "skills/cloud/agent-platform-deploy"
     },
     {
+      "name": "agent-platform-eval-flywheel",
+      "source": "google-skills",
+      "path": "skills/cloud/agent-platform-eval-flywheel"
+    },
+    {
       "name": "agent-sort",
       "source": "ecc",
       "path": ".agents/skills/agent-sort"

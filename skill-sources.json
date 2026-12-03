@@ -244,6 +244,11 @@
       "path": "skills/cloud/cloud-logging-query-generation"
     },
     {
+      "name": "cloud-monitoring-alert-configuration",
+      "source": "google-skills",
+      "path": "skills/cloud/cloud-monitoring-alert-configuration"
+    },
+    {
       "name": "cloudflare-deploy",
       "source": "openai-skills",
       "path": "skills/.curated/cloudflare-deploy"

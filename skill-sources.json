@@ -634,6 +634,11 @@
       "path": "skills/huggingface-vision-trainer"
     },
     {
+      "name": "huggingface-zerogpu",
+      "source": "huggingface-skills",
+      "path": "skills/huggingface-zerogpu"
+    },
+    {
       "name": "idea-refine",
       "source": "addyosmani-agent-skills",
       "path": "skills/idea-refine"

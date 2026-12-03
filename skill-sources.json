@@ -149,6 +149,11 @@
       "path": ".agents/skills/benchmark-methodology"
     },
     {
+      "name": "bigquery-ai-ml",
+      "source": "google-skills",
+      "path": "skills/cloud/bigquery-ai-ml"
+    },
+    {
       "name": "brand-discovery",
       "source": "ecc",
       "path": ".agents/skills/brand-discovery"

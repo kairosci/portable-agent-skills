@@ -1,18 +1,18 @@
 # Agent profile switcher
 
-The profile switcher adds skill groups to the active selection. `/on design cloud` keeps the developer and security skills active and adds design and cloud. It does not change the selected model or agent. The `on` adapter is outside the 200 source-pinned catalog entries.
+The profile switcher enables and disables skill groups. `/on design cloud` adds design and cloud; `/off design cloud` removes them in one call. It does not change the selected model or agent. The `on` and `off` adapters are outside the 200 source-pinned catalog entries.
 
-The shared command is `skills-on <group> [group ...]`. It stores the selection in `~/.config/agent-skills/profile`, updates the active skill cache in `~/.config/agent-skills/active`, and refreshes the native skill folders found through mise. The cache lets agents without native Agent Skills support read only the matching `SKILL.md` and its references when needed. The command accepts multiple groups in one call and leaves unrelated skills and paths alone.
+The shared commands are `skills-on <group> [group ...]` and `skills-off <group> [group ...]`. They store the selection in `~/.config/agent-skills/profile`, update the active skill cache in `~/.config/agent-skills/active`, and refresh the native skill folders found through mise. Both accept multiple groups in one call. The cache lets agents without native Agent Skills support read only the matching `SKILL.md` and its references when needed.
 
 ## Groups
 
-`developer` is the default and includes software development and security. `security` is an alias for the same base profile. `design` enables Figma, interface design, visual systems, and design tools. `cloud` covers cloud platforms and deployment; `data-ai` covers data platforms, machine learning, and Hugging Face. `research` enables technical, market, and competitive research. `docs` covers documentation and office files. `integrations` enables MCP, GitHub, Figma, Notion, Linear, Sentry, and service integrations. `product` covers product discovery, positioning, and investor materials. `creative` enables writing, brand, marketing, presentations, and media. `all` loads every catalog skill.
+`developer` is the default and includes software development and security. `security` is an alias for the same base profile. `design` enables Figma, interface design, visual systems, and design tools. `cloud` covers cloud platforms and deployment; `data-ai` covers data platforms, machine learning, and Hugging Face. `research` enables technical, market, and competitive research. `docs` covers documentation and office files. `integrations` enables MCP, GitHub, Figma, Notion, Linear, Sentry, and service integrations. `product` covers product discovery, positioning, and investor materials. `creative` enables writing, brand, marketing, presentations, and media. `all` loads every catalog skill. `skills-off all` disables the catalog. Exclusions remove overlapping skills too and persist until that group is enabled again.
 
 Groups overlap where a skill serves more than one area. Enabling several creates one union of skill links, so a skill appears once even when it belongs to multiple groups.
 
 ## Invoke it
 
-The managed `~/.agents/AGENTS.md` instructions make `/on <groups>` available across Omarchy's installed coding agents, including clients that do not implement a custom slash-command API. Agents with native Agent Skills support can also invoke the shared `on` skill from their own picker. Codex uses `$on <groups>` or `/skills` because its custom skills are selected with `$`, not registered as arbitrary slash commands. If a client cannot load the shared instructions, run `~/.local/bin/skills-on <groups>` in its shell.
+The managed `~/.agents/AGENTS.md` instructions make `/on <groups>` and `/off <groups>` available across Omarchy's installed coding agents, including clients that do not implement a custom slash-command API. Agents with native Agent Skills support can invoke the shared `on` and `off` skills from their picker. Codex uses `$on <groups>` and `$off <groups>` because its custom skills are selected with `$`, not registered as arbitrary slash commands. If a client cannot load the shared instructions, run `~/.local/bin/skills-on <groups>` or `~/.local/bin/skills-off <groups>` in its shell.
 
 Examples:
 
@@ -20,6 +20,7 @@ Examples:
 /on design
 /on cloud data-ai
 /on docs integrations research
+/off design cloud
 ```
 
 The command updates files immediately. Most clients pick up the next skill scan automatically; otherwise reload their skills or begin a new conversation.

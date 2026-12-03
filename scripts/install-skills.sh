@@ -34,7 +34,10 @@ if [[ -z "$profile" && -f "$PROFILE_STATE" ]]; then
 fi
 profile="${profile:-software-development}"
 selected_output="$(python3 "$ROOT/scripts/validate_profiles.py" --select "$profile")"
-mapfile -t selected_skills <<< "$selected_output"
+selected_skills=()
+if [[ -n "$selected_output" ]]; then
+  mapfile -t selected_skills <<< "$selected_output"
+fi
 
 python3 "$ROOT/scripts/validate_portability.py" "$CATALOG" --expected-count 200
 

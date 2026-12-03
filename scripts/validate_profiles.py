@@ -18,8 +18,10 @@ def load_profiles():
     if not isinstance(data, dict) or not data:
         raise ValueError("profile configuration must be a non-empty JSON object")
     for profile, names in data.items():
-        if not isinstance(profile, str) or not profile or not isinstance(names, list) or not names:
+        if not isinstance(profile, str) or not profile or not isinstance(names, list):
             raise ValueError(f"invalid profile definition: {profile!r}")
+        if not names and profile != "none":
+            raise ValueError(f"only the 'none' profile may be empty: {profile!r}")
         if len(names) != len(set(names)):
             raise ValueError(f"profile {profile!r} contains duplicate skill IDs")
         if "*" in names and names != ["*"]:
@@ -53,14 +55,21 @@ def main():
             return 0
         requested = [name.strip() for name in args.select.split(",") if name.strip()]
         if not requested or len(requested) != len(set(requested)):
-            raise ValueError("provide one or more distinct profile names")
-        unknown_profiles = set(requested) - profiles.keys()
+            raise ValueError("provide one or more distinct profile names, optionally prefixed with '!'")
+        positive = [name for name in requested if not name.startswith("!")]
+        excluded = [name[1:] for name in requested if name.startswith("!")]
+        if any(not name for name in excluded) or ("none" in positive and positive != ["none"]):
+            raise ValueError("'none' must be the only positive profile and exclusions need a profile name")
+        unknown_profiles = (set(positive) | set(excluded)) - profiles.keys()
         if unknown_profiles:
             raise ValueError(f"unknown profiles: {', '.join(sorted(unknown_profiles))}")
         selected = set()
-        for name in requested:
+        for name in positive:
             entries = profiles[name]
             selected.update(catalog_names if entries == ["*"] else entries)
+        for name in excluded:
+            entries = profiles[name]
+            selected.difference_update(catalog_names if entries == ["*"] else entries)
         for name in sorted(selected):
             print(name)
         return 0

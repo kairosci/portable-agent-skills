@@ -959,6 +959,11 @@
       "path": "skills/engineering/to-tickets"
     },
     {
+      "name": "train-sentence-transformers",
+      "source": "huggingface-skills",
+      "path": "skills/train-sentence-transformers"
+    },
+    {
       "name": "transcribe",
       "source": "openai-skills",
       "path": "skills/.curated/transcribe"

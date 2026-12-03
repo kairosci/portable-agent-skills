@@ -614,6 +614,11 @@
       "path": "skills/huggingface-lora-space-builder"
     },
     {
+      "name": "huggingface-papers",
+      "source": "huggingface-skills",
+      "path": "skills/huggingface-papers"
+    },
+    {
       "name": "idea-refine",
       "source": "addyosmani-agent-skills",
       "path": "skills/idea-refine"

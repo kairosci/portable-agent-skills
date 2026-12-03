@@ -74,6 +74,11 @@
       "path": "skills/cloud/agent-platform-eval-flywheel"
     },
     {
+      "name": "agent-platform-inference",
+      "source": "google-skills",
+      "path": "skills/cloud/agent-platform-inference"
+    },
+    {
       "name": "agent-sort",
       "source": "ecc",
       "path": ".agents/skills/agent-sort"

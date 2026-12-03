@@ -564,6 +564,11 @@
       "path": "skills/hf-cli"
     },
     {
+      "name": "hf-cloud-aws-context-discovery",
+      "source": "huggingface-skills",
+      "path": "skills/hf-cloud-aws-context-discovery"
+    },
+    {
       "name": "idea-refine",
       "source": "addyosmani-agent-skills",
       "path": "skills/idea-refine"

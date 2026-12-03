@@ -539,6 +539,11 @@
       "path": "skills/cloud/google-cloud-recipe-onboarding"
     },
     {
+      "name": "google-cloud-storage-basics",
+      "source": "google-skills",
+      "path": "skills/cloud/google-cloud-storage-basics"
+    },
+    {
       "name": "grill-with-docs",
       "source": "mattpocock-skills",
       "path": "skills/engineering/grill-with-docs"

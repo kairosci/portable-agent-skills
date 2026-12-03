@@ -1,0 +1,793 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "openai-skills": {
+      "path": "sources/openai-skills",
+      "url": "https://github.com/openai/skills.git",
+      "branch": "main",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431"
+    },
+    "ecc": {
+      "path": "sources/ecc",
+      "url": "https://github.com/affaan-m/ECC.git",
+      "branch": "main",
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53"
+    },
+    "cloudflare-security-audit": {
+      "path": "sources/cloudflare-security-audit",
+      "url": "https://github.com/cloudflare/security-audit-skill.git",
+      "branch": "main",
+      "commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8"
+    },
+    "addyosmani-agent-skills": {
+      "path": "sources/addyosmani-agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills.git",
+      "branch": "main",
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+    },
+    "mattpocock-skills": {
+      "path": "sources/mattpocock-skills",
+      "url": "https://github.com/mattpocock/skills.git",
+      "branch": "main",
+      "commit": "58af1d77d729302e277e034758973e42561a63f8"
+    },
+    "anthropic-skills": {
+      "path": "sources/anthropic-skills",
+      "url": "https://github.com/anthropics/skills.git",
+      "branch": "main",
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6"
+    }
+  },
+  "skills": [
+    {
+      "name": "accessibility-engineering",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/accessibility-engineering"
+    },
+    {
+      "name": "agent-introspection-debugging",
+      "source": "ecc",
+      "path": ".agents/skills/agent-introspection-debugging"
+    },
+    {
+      "name": "agent-sort",
+      "source": "ecc",
+      "path": ".agents/skills/agent-sort"
+    },
+    {
+      "name": "algorithmic-art",
+      "source": "anthropic-skills",
+      "path": "skills/algorithmic-art"
+    },
+    {
+      "name": "api-and-interface-design",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/api-and-interface-design"
+    },
+    {
+      "name": "api-design",
+      "source": "ecc",
+      "path": ".agents/skills/api-design"
+    },
+    {
+      "name": "article-writing",
+      "source": "ecc",
+      "path": ".agents/skills/article-writing"
+    },
+    {
+      "name": "ask-matt",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/ask-matt"
+    },
+    {
+      "name": "aspnet-core",
+      "source": "openai-skills",
+      "path": "skills/.curated/aspnet-core"
+    },
+    {
+      "name": "backend-patterns",
+      "source": "ecc",
+      "path": ".agents/skills/backend-patterns"
+    },
+    {
+      "name": "benchmark-methodology",
+      "source": "ecc",
+      "path": ".agents/skills/benchmark-methodology"
+    },
+    {
+      "name": "brand-discovery",
+      "source": "ecc",
+      "path": ".agents/skills/brand-discovery"
+    },
+    {
+      "name": "brand-guidelines",
+      "source": "anthropic-skills",
+      "path": "skills/brand-guidelines"
+    },
+    {
+      "name": "brand-voice",
+      "source": "ecc",
+      "path": ".agents/skills/brand-voice"
+    },
+    {
+      "name": "browser-testing-with-devtools",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/browser-testing-with-devtools"
+    },
+    {
+      "name": "bun-runtime",
+      "source": "ecc",
+      "path": ".agents/skills/bun-runtime"
+    },
+    {
+      "name": "canvas-design",
+      "source": "anthropic-skills",
+      "path": "skills/canvas-design"
+    },
+    {
+      "name": "change-impact",
+      "source": "ecc",
+      "path": ".agents/skills/change-impact"
+    },
+    {
+      "name": "chatgpt-apps",
+      "source": "openai-skills",
+      "path": "skills/.curated/chatgpt-apps"
+    },
+    {
+      "name": "ci-cd-and-automation",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/ci-cd-and-automation"
+    },
+    {
+      "name": "claude-api",
+      "source": "anthropic-skills",
+      "path": "skills/claude-api"
+    },
+    {
+      "name": "cli-creator",
+      "source": "openai-skills",
+      "path": "skills/.curated/cli-creator"
+    },
+    {
+      "name": "cloudflare-deploy",
+      "source": "openai-skills",
+      "path": "skills/.curated/cloudflare-deploy"
+    },
+    {
+      "name": "code-review",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/code-review"
+    },
+    {
+      "name": "code-review-and-quality",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/code-review-and-quality"
+    },
+    {
+      "name": "code-simplification",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/code-simplification"
+    },
+    {
+      "name": "codebase-design",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/codebase-design"
+    },
+    {
+      "name": "coding-standards",
+      "source": "ecc",
+      "path": ".agents/skills/coding-standards"
+    },
+    {
+      "name": "competitive-platform-analysis",
+      "source": "ecc",
+      "path": ".agents/skills/competitive-platform-analysis"
+    },
+    {
+      "name": "competitive-report-structure",
+      "source": "ecc",
+      "path": ".agents/skills/competitive-report-structure"
+    },
+    {
+      "name": "constraint-driven-development",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/constraint-driven-development"
+    },
+    {
+      "name": "content-engine",
+      "source": "ecc",
+      "path": ".agents/skills/content-engine"
+    },
+    {
+      "name": "context-and-decisions",
+      "source": "ecc",
+      "path": ".agents/skills/context-and-decisions"
+    },
+    {
+      "name": "context-engineering",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/context-engineering"
+    },
+    {
+      "name": "crosspost",
+      "source": "ecc",
+      "path": ".agents/skills/crosspost"
+    },
+    {
+      "name": "debugging-and-error-recovery",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/debugging-and-error-recovery"
+    },
+    {
+      "name": "deep-research",
+      "source": "ecc",
+      "path": ".agents/skills/deep-research"
+    },
+    {
+      "name": "define-goal",
+      "source": "openai-skills",
+      "path": "skills/.curated/define-goal"
+    },
+    {
+      "name": "deprecation-and-migration",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/deprecation-and-migration"
+    },
+    {
+      "name": "diagnosing-bugs",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/diagnosing-bugs"
+    },
+    {
+      "name": "dmux-workflows",
+      "source": "ecc",
+      "path": ".agents/skills/dmux-workflows"
+    },
+    {
+      "name": "doc-coauthoring",
+      "source": "anthropic-skills",
+      "path": "skills/doc-coauthoring"
+    },
+    {
+      "name": "docs-governance",
+      "source": "ecc",
+      "path": ".agents/skills/docs-governance"
+    },
+    {
+      "name": "documentation-and-adrs",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/documentation-and-adrs"
+    },
+    {
+      "name": "documentation-lookup",
+      "source": "ecc",
+      "path": ".agents/skills/documentation-lookup"
+    },
+    {
+      "name": "docx",
+      "source": "anthropic-skills",
+      "path": "skills/docx"
+    },
+    {
+      "name": "domain-modeling",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/domain-modeling"
+    },
+    {
+      "name": "doubt-driven-development",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/doubt-driven-development"
+    },
+    {
+      "name": "e2e-testing",
+      "source": "ecc",
+      "path": ".agents/skills/e2e-testing"
+    },
+    {
+      "name": "ecc-contribution-review",
+      "source": "ecc",
+      "path": ".agents/skills/ecc-contribution-review"
+    },
+    {
+      "name": "ecc-conventions",
+      "source": "ecc",
+      "path": ".agents/skills/ecc-conventions"
+    },
+    {
+      "name": "eval-harness",
+      "source": "ecc",
+      "path": ".agents/skills/eval-harness"
+    },
+    {
+      "name": "exa-search",
+      "source": "ecc",
+      "path": ".agents/skills/exa-search"
+    },
+    {
+      "name": "fal-ai-media",
+      "source": "ecc",
+      "path": ".agents/skills/fal-ai-media"
+    },
+    {
+      "name": "figma",
+      "source": "openai-skills",
+      "path": "skills/.curated/figma"
+    },
+    {
+      "name": "figma-code-connect-components",
+      "source": "openai-skills",
+      "path": "skills/.curated/figma-code-connect-components"
+    },
+    {
+      "name": "figma-create-design-system-rules",
+      "source": "openai-skills",
+      "path": "skills/.curated/figma-create-design-system-rules"
+    },
+    {
+      "name": "figma-create-new-file",
+      "source": "openai-skills",
+      "path": "skills/.curated/figma-create-new-file"
+    },
+    {
+      "name": "figma-generate-design",
+      "source": "openai-skills",
+      "path": "skills/.curated/figma-generate-design"
+    },
+    {
+      "name": "figma-generate-library",
+      "source": "openai-skills",
+      "path": "skills/.curated/figma-generate-library"
+    },
+    {
+      "name": "figma-implement-design",
+      "source": "openai-skills",
+      "path": "skills/.curated/figma-implement-design"
+    },
+    {
+      "name": "figma-use",
+      "source": "openai-skills",
+      "path": "skills/.curated/figma-use"
+    },
+    {
+      "name": "frontend-design",
+      "source": "anthropic-skills",
+      "path": "skills/frontend-design"
+    },
+    {
+      "name": "frontend-patterns",
+      "source": "ecc",
+      "path": ".agents/skills/frontend-patterns"
+    },
+    {
+      "name": "frontend-slides",
+      "source": "ecc",
+      "path": ".agents/skills/frontend-slides"
+    },
+    {
+      "name": "frontend-ui-engineering",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/frontend-ui-engineering"
+    },
+    {
+      "name": "gh-address-comments",
+      "source": "openai-skills",
+      "path": "skills/.curated/gh-address-comments"
+    },
+    {
+      "name": "gh-fix-ci",
+      "source": "openai-skills",
+      "path": "skills/.curated/gh-fix-ci"
+    },
+    {
+      "name": "git-workflow-and-versioning",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/git-workflow-and-versioning"
+    },
+    {
+      "name": "grill-with-docs",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/grill-with-docs"
+    },
+    {
+      "name": "hatch-pet",
+      "source": "openai-skills",
+      "path": "skills/.curated/hatch-pet"
+    },
+    {
+      "name": "idea-refine",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/idea-refine"
+    },
+    {
+      "name": "implement",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/implement"
+    },
+    {
+      "name": "implement-spec",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/implement-spec"
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/improve-codebase-architecture"
+    },
+    {
+      "name": "incremental-implementation",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/incremental-implementation"
+    },
+    {
+      "name": "internal-comms",
+      "source": "anthropic-skills",
+      "path": "skills/internal-comms"
+    },
+    {
+      "name": "interview-me",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/interview-me"
+    },
+    {
+      "name": "investor-materials",
+      "source": "ecc",
+      "path": ".agents/skills/investor-materials"
+    },
+    {
+      "name": "investor-outreach",
+      "source": "ecc",
+      "path": ".agents/skills/investor-outreach"
+    },
+    {
+      "name": "jupyter-notebook",
+      "source": "openai-skills",
+      "path": "skills/.curated/jupyter-notebook"
+    },
+    {
+      "name": "linear",
+      "source": "openai-skills",
+      "path": "skills/.curated/linear"
+    },
+    {
+      "name": "market-research",
+      "source": "ecc",
+      "path": ".agents/skills/market-research"
+    },
+    {
+      "name": "mcp-builder",
+      "source": "anthropic-skills",
+      "path": "skills/mcp-builder"
+    },
+    {
+      "name": "mcp-dependency-review",
+      "source": "ecc",
+      "path": ".agents/skills/mcp-dependency-review"
+    },
+    {
+      "name": "mcp-server-patterns",
+      "source": "ecc",
+      "path": ".agents/skills/mcp-server-patterns"
+    },
+    {
+      "name": "migrate-to-codex",
+      "source": "openai-skills",
+      "path": "skills/.curated/migrate-to-codex"
+    },
+    {
+      "name": "mle-workflow",
+      "source": "ecc",
+      "path": ".agents/skills/mle-workflow"
+    },
+    {
+      "name": "module-governance",
+      "source": "ecc",
+      "path": ".agents/skills/module-governance"
+    },
+    {
+      "name": "module-regression",
+      "source": "ecc",
+      "path": ".agents/skills/module-regression"
+    },
+    {
+      "name": "netlify-deploy",
+      "source": "openai-skills",
+      "path": "skills/.curated/netlify-deploy"
+    },
+    {
+      "name": "nextjs-turbopack",
+      "source": "ecc",
+      "path": ".agents/skills/nextjs-turbopack"
+    },
+    {
+      "name": "notion-knowledge-capture",
+      "source": "openai-skills",
+      "path": "skills/.curated/notion-knowledge-capture"
+    },
+    {
+      "name": "notion-meeting-intelligence",
+      "source": "openai-skills",
+      "path": "skills/.curated/notion-meeting-intelligence"
+    },
+    {
+      "name": "notion-research-documentation",
+      "source": "openai-skills",
+      "path": "skills/.curated/notion-research-documentation"
+    },
+    {
+      "name": "notion-spec-to-implementation",
+      "source": "openai-skills",
+      "path": "skills/.curated/notion-spec-to-implementation"
+    },
+    {
+      "name": "observability-and-instrumentation",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/observability-and-instrumentation"
+    },
+    {
+      "name": "openai-docs",
+      "source": "openai-skills",
+      "path": "skills/.curated/openai-docs"
+    },
+    {
+      "name": "pdf",
+      "source": "openai-skills",
+      "path": "skills/.curated/pdf"
+    },
+    {
+      "name": "performance-optimization",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/performance-optimization"
+    },
+    {
+      "name": "plan-canvas",
+      "source": "ecc",
+      "path": ".agents/skills/plan-canvas"
+    },
+    {
+      "name": "planning-and-task-breakdown",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/planning-and-task-breakdown"
+    },
+    {
+      "name": "playwright",
+      "source": "openai-skills",
+      "path": "skills/.curated/playwright"
+    },
+    {
+      "name": "playwright-interactive",
+      "source": "openai-skills",
+      "path": "skills/.curated/playwright-interactive"
+    },
+    {
+      "name": "pptx",
+      "source": "anthropic-skills",
+      "path": "skills/pptx"
+    },
+    {
+      "name": "pr",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/pr"
+    },
+    {
+      "name": "product-capability",
+      "source": "ecc",
+      "path": ".agents/skills/product-capability"
+    },
+    {
+      "name": "prototype",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/prototype"
+    },
+    {
+      "name": "render-deploy",
+      "source": "openai-skills",
+      "path": "skills/.curated/render-deploy"
+    },
+    {
+      "name": "research",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/research"
+    },
+    {
+      "name": "retro",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/retro"
+    },
+    {
+      "name": "screenshot",
+      "source": "openai-skills",
+      "path": "skills/.curated/screenshot"
+    },
+    {
+      "name": "security-and-hardening",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/security-and-hardening"
+    },
+    {
+      "name": "security-audit",
+      "source": "cloudflare-security-audit",
+      "path": "skills/security-audit"
+    },
+    {
+      "name": "security-best-practices",
+      "source": "openai-skills",
+      "path": "skills/.curated/security-best-practices"
+    },
+    {
+      "name": "security-ownership-map",
+      "source": "openai-skills",
+      "path": "skills/.curated/security-ownership-map"
+    },
+    {
+      "name": "security-review",
+      "source": "ecc",
+      "path": ".agents/skills/security-review"
+    },
+    {
+      "name": "security-threat-model",
+      "source": "openai-skills",
+      "path": "skills/.curated/security-threat-model"
+    },
+    {
+      "name": "sentry",
+      "source": "openai-skills",
+      "path": "skills/.curated/sentry"
+    },
+    {
+      "name": "setup-matt-pocock-skills",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/setup-matt-pocock-skills"
+    },
+    {
+      "name": "shipping-and-launch",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/shipping-and-launch"
+    },
+    {
+      "name": "skill-host-compat",
+      "source": "ecc",
+      "path": ".agents/skills/skill-host-compat"
+    },
+    {
+      "name": "slack-gif-creator",
+      "source": "anthropic-skills",
+      "path": "skills/slack-gif-creator"
+    },
+    {
+      "name": "source-driven-development",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/source-driven-development"
+    },
+    {
+      "name": "spec-driven-development",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/spec-driven-development"
+    },
+    {
+      "name": "speech",
+      "source": "openai-skills",
+      "path": "skills/.curated/speech"
+    },
+    {
+      "name": "strategic-compact",
+      "source": "ecc",
+      "path": ".agents/skills/strategic-compact"
+    },
+    {
+      "name": "tdd",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/tdd"
+    },
+    {
+      "name": "tdd-workflow",
+      "source": "ecc",
+      "path": ".agents/skills/tdd-workflow"
+    },
+    {
+      "name": "test-collaboration",
+      "source": "ecc",
+      "path": ".agents/skills/test-collaboration"
+    },
+    {
+      "name": "test-driven-development",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/test-driven-development"
+    },
+    {
+      "name": "theme-factory",
+      "source": "anthropic-skills",
+      "path": "skills/theme-factory"
+    },
+    {
+      "name": "to-spec",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/to-spec"
+    },
+    {
+      "name": "to-tickets",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/to-tickets"
+    },
+    {
+      "name": "transcribe",
+      "source": "openai-skills",
+      "path": "skills/.curated/transcribe"
+    },
+    {
+      "name": "triage",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/triage"
+    },
+    {
+      "name": "ui-canvas",
+      "source": "ecc",
+      "path": ".agents/skills/ui-canvas"
+    },
+    {
+      "name": "unified-memory",
+      "source": "ecc",
+      "path": ".agents/skills/unified-memory"
+    },
+    {
+      "name": "using-agent-skills",
+      "source": "addyosmani-agent-skills",
+      "path": "skills/using-agent-skills"
+    },
+    {
+      "name": "vercel-deploy",
+      "source": "openai-skills",
+      "path": "skills/.curated/vercel-deploy"
+    },
+    {
+      "name": "verification-loop",
+      "source": "ecc",
+      "path": ".agents/skills/verification-loop"
+    },
+    {
+      "name": "video-editing",
+      "source": "ecc",
+      "path": ".agents/skills/video-editing"
+    },
+    {
+      "name": "wayfinder",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/wayfinder"
+    },
+    {
+      "name": "web-artifacts-builder",
+      "source": "anthropic-skills",
+      "path": "skills/web-artifacts-builder"
+    },
+    {
+      "name": "webapp-testing",
+      "source": "anthropic-skills",
+      "path": "skills/webapp-testing"
+    },
+    {
+      "name": "winui-app",
+      "source": "openai-skills",
+      "path": "skills/.curated/winui-app"
+    },
+    {
+      "name": "wizard",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/wizard"
+    },
+    {
+      "name": "x-api",
+      "source": "ecc",
+      "path": ".agents/skills/x-api"
+    },
+    {
+      "name": "xlsx",
+      "source": "anthropic-skills",
+      "path": "skills/xlsx"
+    },
+    {
+      "name": "yeet",
+      "source": "openai-skills",
+      "path": "skills/.curated/yeet"
+    }
+  ]
+}

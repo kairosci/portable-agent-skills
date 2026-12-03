@@ -99,6 +99,11 @@
       "path": "skills/algorithmic-art"
     },
     {
+      "name": "alloydb-basics",
+      "source": "google-skills",
+      "path": "skills/cloud/alloydb-basics"
+    },
+    {
       "name": "api-and-interface-design",
       "source": "addyosmani-agent-skills",
       "path": "skills/api-and-interface-design"

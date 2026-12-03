@@ -574,6 +574,11 @@
       "path": "skills/hf-cloud-python-env-setup"
     },
     {
+      "name": "hf-cloud-sagemaker-deployment-planner",
+      "source": "huggingface-skills",
+      "path": "skills/hf-cloud-sagemaker-deployment-planner"
+    },
+    {
       "name": "idea-refine",
       "source": "addyosmani-agent-skills",
       "path": "skills/idea-refine"

@@ -594,6 +594,11 @@
       "path": "skills/hf-cloud-serving-image-selection"
     },
     {
+      "name": "hf-mem",
+      "source": "huggingface-skills",
+      "path": "skills/hf-mem"
+    },
+    {
       "name": "idea-refine",
       "source": "addyosmani-agent-skills",
       "path": "skills/idea-refine"

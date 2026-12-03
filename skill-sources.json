@@ -234,6 +234,11 @@
       "path": "skills/.curated/cli-creator"
     },
     {
+      "name": "cloud-build-basics",
+      "source": "google-skills",
+      "path": "skills/cloud/cloud-build-basics"
+    },
+    {
       "name": "cloudflare-deploy",
       "source": "openai-skills",
       "path": "skills/.curated/cloudflare-deploy"

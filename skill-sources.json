@@ -589,6 +589,11 @@
       "path": "skills/hf-cloud-sagemaker-production-defaults"
     },
     {
+      "name": "hf-cloud-serving-image-selection",
+      "source": "huggingface-skills",
+      "path": "skills/hf-cloud-serving-image-selection"
+    },
+    {
       "name": "idea-refine",
       "source": "addyosmani-agent-skills",
       "path": "skills/idea-refine"

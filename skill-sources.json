@@ -64,6 +64,11 @@
       "path": ".agents/skills/agent-introspection-debugging"
     },
     {
+      "name": "agent-platform-deploy",
+      "source": "google-skills",
+      "path": "skills/cloud/agent-platform-deploy"
+    },
+    {
       "name": "agent-sort",
       "source": "ecc",
       "path": ".agents/skills/agent-sort"

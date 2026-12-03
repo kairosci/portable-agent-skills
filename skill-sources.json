@@ -619,6 +619,11 @@
       "path": "skills/engineering/research"
     },
     {
+      "name": "retrieving-developer-knowledge",
+      "source": "google-skills",
+      "path": "skills/developers/retrieving-developer-knowledge"
+    },
+    {
       "name": "retro",
       "source": "mattpocock-skills",
       "path": "skills/engineering/retro"

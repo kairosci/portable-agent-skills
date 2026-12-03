@@ -609,6 +609,11 @@
       "path": "skills/huggingface-gradio"
     },
     {
+      "name": "huggingface-lora-space-builder",
+      "source": "huggingface-skills",
+      "path": "skills/huggingface-lora-space-builder"
+    },
+    {
       "name": "idea-refine",
       "source": "addyosmani-agent-skills",
       "path": "skills/idea-refine"

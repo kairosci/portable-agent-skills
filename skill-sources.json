@@ -159,6 +159,11 @@
       "path": "skills/cloud/bigquery-basics"
     },
     {
+      "name": "bigquery-observability",
+      "source": "google-skills",
+      "path": "skills/cloud/bigquery-observability"
+    },
+    {
       "name": "brand-discovery",
       "source": "ecc",
       "path": ".agents/skills/brand-discovery"

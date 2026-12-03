@@ -259,6 +259,11 @@
       "path": "skills/cloud/cloud-run-basics"
     },
     {
+      "name": "cloud-sql-basics",
+      "source": "google-skills",
+      "path": "skills/cloud/cloud-sql-basics"
+    },
+    {
       "name": "cloudflare-deploy",
       "source": "openai-skills",
       "path": "skills/.curated/cloudflare-deploy"

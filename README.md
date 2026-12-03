@@ -1,28 +1,11 @@
 # Kairosci Agent Skills
 
-Private catalog of 200 portable Agent Skills, normalized from six upstream Git repositories. The shared `skills/<name>/SKILL.md` format follows the open Agent Skills convention and is designed to work across Codex, OpenCode, Antigravity, Claude Code, Mistral Vibe, and compatible clients.
+This private repository contains 200 portable Agent Skills for Codex, OpenCode, Antigravity, Mistral Vibe, Claude Code, and compatible clients. Each skill uses the shared `SKILL.md` format, maps to a pinned upstream folder, and adapts its workflow to the capabilities available in the active agent.
 
-## Install and update
+Git submodules point to repositories rather than individual directories. The `sources/` directory therefore pins each original upstream repository once, while `skill-sources.json` maps every skill to its exact source folder and commit. The normalized `skills/` directory is generated from those pinned sources and carries the portable metadata and cross-agent execution guidance.
 
-```bash
-./scripts/install-skills.sh
-./scripts/update-skills.sh            # advance sources to their configured upstream branches
-./scripts/update-skills.sh --pinned   # restore the source commits recorded in this repository
-```
+Run `./scripts/update-skills.sh --latest` to bump upstream submodules, regenerate and validate the 200 skills, and install them for the agents detected by mise. Run `./scripts/update-skills.sh --pinned` to restore the recorded source commits. The installed skill folders are symbolic links to this checkout, so an accepted catalog update becomes active immediately. Existing unrelated skill folders are preserved.
 
-The installer links each host's skill directories to this checkout, so regenerated skills are immediately visible there. Existing skill directories are preserved under `~/.local/state/kairosci-skills-backup/` before links replace them. Unrelated paths are never overwritten. The shared Agent Skills directory is `~/.agents/skills`; host-specific directories are linked where the client expects them.
+The GitHub Actions workflow validates every push and pull request. A weekly refresh workflow bumps upstream sources, regenerates the catalog, runs the same validations, and opens a pull request for review when changes are available. Review those changes before merging; an upstream update does not push directly to the primary branch.
 
-## Sources and portability
-
-Upstreams are Git submodules under `sources/`. Git pins each complete upstream repository; `skill-sources.json` maps the selected skill directories and records the exact commits. Run the updater after an upstream change to refresh those pins, normalize the catalog, validate it, and update local links. Commit the generated catalog, manifest, and changed submodule pointers to record a reproducible update.
-
-`skills/` is the canonical generated catalog. The normalizer removes host-only frontmatter controls, preserves invocation intent in the skill text, and adds cross-agent capability-mapping guidance. A skill may still need a service connector, local command, permission, credential, or other capability provided by the target runtime; portability cannot create those integrations.
-
-## Validate
-
-```bash
-python3 scripts/validate_portability.py skills --expected-count 200
-python3 tests/test_portability.py
-```
-
-Upstream repository URLs, source directories, and pinned commits are listed in [SOURCES.md](SOURCES.md).
+A skill carries instructions and supporting files, not a missing connector, credential, tool, or permission. Each workflow must use the active agent's available capabilities and report a precise limitation when a required integration is absent. See [SOURCES.md](SOURCES.md) for the pinned upstream repositories and skill mappings.

@@ -2,29 +2,39 @@
 	path = sources/openai-skills
 	url = https://github.com/openai/skills.git
 	branch = main
+	shallow = true
 [submodule "sources/ecc"]
 	path = sources/ecc
 	url = https://github.com/affaan-m/ECC.git
 	branch = main
+	shallow = true
 [submodule "sources/cloudflare-security-audit"]
 	path = sources/cloudflare-security-audit
 	url = https://github.com/cloudflare/security-audit-skill.git
 	branch = main
+	shallow = true
 [submodule "sources/addyosmani-agent-skills"]
 	path = sources/addyosmani-agent-skills
 	url = https://github.com/addyosmani/agent-skills.git
 	branch = main
+	shallow = true
 [submodule "sources/mattpocock-skills"]
 	path = sources/mattpocock-skills
 	url = https://github.com/mattpocock/skills.git
 	branch = main
+	shallow = true
 [submodule "sources/anthropic-skills"]
 	path = sources/anthropic-skills
 	url = https://github.com/anthropics/skills.git
 	branch = main
+	shallow = true
 [submodule "sources/google-skills"]
 	path = sources/google-skills
 	url = https://github.com/google/skills.git
+	shallow = true
+	branch = main
 [submodule "sources/huggingface-skills"]
 	path = sources/huggingface-skills
 	url = https://github.com/huggingface/skills.git
+	shallow = true
+	branch = main

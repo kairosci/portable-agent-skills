@@ -1,0 +1,44 @@
+name: Validate Agent Skills
+
+on:
+  push:
+    branches: [tmp, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skills-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out catalog and pinned sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install validator dependency
+        run: python -m pip install PyYAML==6.0.2
+
+      - name: Verify the catalog is generated from its pinned sources
+        run: |
+          python scripts/sync_skills.py --expected-count 200
+          python scripts/render_sources.py
+          git diff --exit-code -- skill-sources.json skills SOURCES.md
+
+      - name: Validate source pins and skill metadata
+        run: |
+          python scripts/validate_sources.py
+          python scripts/validate_portability.py skills --expected-count 200
+          python tests/test_portability.py

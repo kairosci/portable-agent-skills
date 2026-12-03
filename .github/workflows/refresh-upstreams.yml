@@ -1,0 +1,45 @@
+name: Refresh upstream skills
+
+on:
+  schedule:
+    - cron: "17 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: skills-upstream-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out primary branch and pinned sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install validator dependency
+        run: python -m pip install PyYAML==6.0.2
+
+      - name: Bump every upstream, rebuild, and validate
+        run: ./scripts/refresh-catalog.sh --latest
+
+      - name: Open a review pull request when sources changed
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/upstream-skills-refresh
+          delete-branch: true
+          commit-message: "chore(skills): refresh upstream submodule pins"
+          title: "chore(skills): refresh upstream skill sources"
+          body: "This pull request refreshes upstream submodule pins and regenerates the 200-skill catalog. The catalog portability and source mapping checks passed in the refresh workflow. Review the skill changes before merging."

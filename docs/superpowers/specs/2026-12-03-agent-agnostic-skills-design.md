@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Maintain a private catalog of 200 portable Agent Skills, keep each upstream repository pinned as a Git submodule, and make selected groups available to coding agents without loading the full catalog by default.
+Maintain a public catalog of 200 portable Agent Skills, keep each upstream repository pinned as a Git submodule, and make selected groups available to coding agents without loading the full catalog by default.
 
 ## Structure
 
@@ -14,7 +14,7 @@ Each skill uses the open `SKILL.md` format. Its instructions can describe a work
 
 The default `software-development` profile contains 43 skills, including security. Optional profiles add design, cloud, data and AI, research, documents, integrations, product, or creative workflows. Profiles are additive and resolve to one set of skill links, so overlapping groups do not create duplicate paths.
 
-The installer uses mise to find native skill directories. It also maintains a shared active cache and the `skills-on` command, which Omarchy exposes through the common `~/.agents/AGENTS.md` instructions. Agents without native Agent Skills discovery can read only the matching active `SKILL.md` when a task needs it.
+The installer uses mise to find native skill directories. It also maintains a shared active cache and the `skills-on` and `skills-off` commands, which Omarchy exposes through the common `~/.agents/AGENTS.md` instructions. Agents without native Agent Skills discovery can read only the matching active `SKILL.md` when a task needs it.
 
 `scripts/update-skills.sh --latest` advances upstream pins, rebuilds and validates the catalog, and refreshes the selected profile. The scheduled GitHub workflow opens a review pull request; it never pushes upstream changes directly to `main`.
 

@@ -234,6 +234,11 @@
       "path": "skills/ads/data-manager-api-event-ingestion"
     },
     {
+      "name": "data-manager-api-setup",
+      "source": "google-skills",
+      "path": "skills/ads/data-manager-api-setup"
+    },
+    {
       "name": "debugging-and-error-recovery",
       "source": "addyosmani-agent-skills",
       "path": "skills/debugging-and-error-recovery"

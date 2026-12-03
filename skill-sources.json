@@ -969,6 +969,11 @@
       "path": "skills/.curated/transcribe"
     },
     {
+      "name": "transformers-js",
+      "source": "huggingface-skills",
+      "path": "skills/transformers-js"
+    },
+    {
       "name": "triage",
       "source": "mattpocock-skills",
       "path": "skills/engineering/triage"

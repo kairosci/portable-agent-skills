@@ -384,6 +384,11 @@
       "path": "skills/frontend-ui-engineering"
     },
     {
+      "name": "gcloud",
+      "source": "google-skills",
+      "path": "skills/cloud/gcloud"
+    },
+    {
       "name": "gh-address-comments",
       "source": "openai-skills",
       "path": "skills/.curated/gh-address-comments"

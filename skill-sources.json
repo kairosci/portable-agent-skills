@@ -154,6 +154,11 @@
       "path": "skills/cloud/bigquery-ai-ml"
     },
     {
+      "name": "bigquery-basics",
+      "source": "google-skills",
+      "path": "skills/cloud/bigquery-basics"
+    },
+    {
       "name": "brand-discovery",
       "source": "ecc",
       "path": ".agents/skills/brand-discovery"

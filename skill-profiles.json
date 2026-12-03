@@ -19,7 +19,6 @@
     "domain-modeling",
     "doubt-driven-development",
     "e2e-testing",
-    "frontend-ui-engineering",
     "git-workflow-and-versioning",
     "incremental-implementation",
     "mcp-server-patterns",
@@ -37,7 +36,8 @@
     "using-agent-skills",
     "verification-loop",
     "browser-testing-with-devtools",
-    "bun-runtime"
+    "bun-runtime",
+    "frontend-patterns"
   ],
   "security": [
     "security-audit",
@@ -113,6 +113,7 @@
     "docx",
     "frontend-design",
     "frontend-slides",
+    "frontend-ui-engineering",
     "internal-comms",
     "investor-materials",
     "investor-outreach",

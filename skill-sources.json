@@ -604,6 +604,11 @@
       "path": "skills/huggingface-datasets"
     },
     {
+      "name": "huggingface-gradio",
+      "source": "huggingface-skills",
+      "path": "skills/huggingface-gradio"
+    },
+    {
       "name": "idea-refine",
       "source": "addyosmani-agent-skills",
       "path": "skills/idea-refine"

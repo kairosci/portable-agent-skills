@@ -979,6 +979,11 @@
       "path": "skills/engineering/triage"
     },
     {
+      "name": "trl-training",
+      "source": "huggingface-skills",
+      "path": "skills/trl-training"
+    },
+    {
       "name": "ui-canvas",
       "source": "ecc",
       "path": ".agents/skills/ui-canvas"

@@ -169,6 +169,11 @@
       "path": "skills/cloud/bigquery-optimization"
     },
     {
+      "name": "bigquery-troubleshooting",
+      "source": "google-skills",
+      "path": "skills/cloud/bigquery-troubleshooting"
+    },
+    {
       "name": "brand-discovery",
       "source": "ecc",
       "path": ".agents/skills/brand-discovery"

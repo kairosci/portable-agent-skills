@@ -1,6 +1,6 @@
 # Skill sources
 
-Catalog of 154 selected skills from 8 pinned upstream repositories.
+Catalog of 155 selected skills from 8 pinned upstream repositories.
 
 The full upstream repositories are tracked as Git submodules. Each skill maps to one upstream path; commits below are the checked-out pins. Run `./scripts/update-skills.sh --latest` to advance sources and regenerate the portable catalog.
 
@@ -51,7 +51,7 @@ The full upstream repositories are tracked as Git submodules. Each skill maps to
 - Repository: https://github.com/google/skills.git
 - Submodule: `sources/google-skills`
 - Pinned commit: `070438eb823484675d5a01b82fe2f5f7c042dd2a`
-- Selected skills (4): `gcloud` (`skills/cloud/gcloud`), `google-cloud-recipe-auth` (`skills/cloud/google-cloud-recipe-auth`), `google-cloud-recipe-onboarding` (`skills/cloud/google-cloud-recipe-onboarding`), `retrieving-developer-knowledge` (`skills/developers/retrieving-developer-knowledge`)
+- Selected skills (5): `data-manager-api-event-ingestion` (`skills/ads/data-manager-api-event-ingestion`), `gcloud` (`skills/cloud/gcloud`), `google-cloud-recipe-auth` (`skills/cloud/google-cloud-recipe-auth`), `google-cloud-recipe-onboarding` (`skills/cloud/google-cloud-recipe-onboarding`), `retrieving-developer-knowledge` (`skills/developers/retrieving-developer-knowledge`)
 
 ## Hugging Face Agent Skills
 

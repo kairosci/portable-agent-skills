@@ -119,6 +119,11 @@
       "path": "skills/cloud/api-gateway-backend-security-and-rate-limiting"
     },
     {
+      "name": "api-gateway-openapi-spec-authoring",
+      "source": "google-skills",
+      "path": "skills/cloud/api-gateway-openapi-spec-authoring"
+    },
+    {
       "name": "article-writing",
       "source": "ecc",
       "path": ".agents/skills/article-writing"

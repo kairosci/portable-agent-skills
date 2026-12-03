@@ -414,6 +414,11 @@
       "path": "skills/git-workflow-and-versioning"
     },
     {
+      "name": "google-ads-api-quickstart",
+      "source": "google-skills",
+      "path": "skills/ads/google-ads-api-quickstart"
+    },
+    {
       "name": "google-cloud-recipe-auth",
       "source": "google-skills",
       "path": "skills/cloud/google-cloud-recipe-auth"

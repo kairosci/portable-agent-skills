@@ -254,6 +254,11 @@
       "path": "skills/cloud/cloud-monitoring-promql-query"
     },
     {
+      "name": "cloud-run-basics",
+      "source": "google-skills",
+      "path": "skills/cloud/cloud-run-basics"
+    },
+    {
       "name": "cloudflare-deploy",
       "source": "openai-skills",
       "path": "skills/.curated/cloudflare-deploy"

@@ -404,6 +404,11 @@
       "path": "skills/git-workflow-and-versioning"
     },
     {
+      "name": "google-cloud-recipe-auth",
+      "source": "google-skills",
+      "path": "skills/cloud/google-cloud-recipe-auth"
+    },
+    {
       "name": "grill-with-docs",
       "source": "mattpocock-skills",
       "path": "skills/engineering/grill-with-docs"

@@ -419,6 +419,11 @@
       "path": "skills/ads/google-ads-api-quickstart"
     },
     {
+      "name": "google-analytics-admin-api-basics",
+      "source": "google-skills",
+      "path": "skills/analytics/google-analytics-admin-api-basics"
+    },
+    {
       "name": "google-cloud-recipe-auth",
       "source": "google-skills",
       "path": "skills/cloud/google-cloud-recipe-auth"

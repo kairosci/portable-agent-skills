@@ -1,6 +1,6 @@
 # Skill sources
 
-Catalog of 195 selected skills from 8 pinned upstream repositories.
+Catalog of 196 selected skills from 8 pinned upstream repositories.
 
 The full upstream repositories are tracked as Git submodules. Each skill maps to one upstream path; commits below are the checked-out pins. Run `./scripts/update-skills.sh --latest` to advance sources and regenerate the portable catalog.
 
@@ -58,4 +58,4 @@ The full upstream repositories are tracked as Git submodules. Each skill maps to
 - Repository: https://github.com/huggingface/skills.git
 - Submodule: `sources/huggingface-skills`
 - Pinned commit: `b76dfd959d2b2efdd4ccd385df702a962b659cf2`
-- Selected skills (14): `hf-cli` (`skills/hf-cli`), `hf-cloud-aws-context-discovery` (`skills/hf-cloud-aws-context-discovery`), `hf-cloud-python-env-setup` (`skills/hf-cloud-python-env-setup`), `hf-cloud-sagemaker-deployment-planner` (`skills/hf-cloud-sagemaker-deployment-planner`), `hf-cloud-sagemaker-iam-preflight` (`skills/hf-cloud-sagemaker-iam-preflight`), `hf-cloud-sagemaker-production-defaults` (`skills/hf-cloud-sagemaker-production-defaults`), `hf-cloud-serving-image-selection` (`skills/hf-cloud-serving-image-selection`), `hf-mem` (`skills/hf-mem`), `huggingface-datasets` (`skills/huggingface-datasets`), `huggingface-gradio` (`skills/huggingface-gradio`), `huggingface-lora-space-builder` (`skills/huggingface-lora-space-builder`), `huggingface-papers` (`skills/huggingface-papers`), `huggingface-spaces` (`skills/huggingface-spaces`), `huggingface-trackio` (`skills/huggingface-trackio`)
+- Selected skills (15): `hf-cli` (`skills/hf-cli`), `hf-cloud-aws-context-discovery` (`skills/hf-cloud-aws-context-discovery`), `hf-cloud-python-env-setup` (`skills/hf-cloud-python-env-setup`), `hf-cloud-sagemaker-deployment-planner` (`skills/hf-cloud-sagemaker-deployment-planner`), `hf-cloud-sagemaker-iam-preflight` (`skills/hf-cloud-sagemaker-iam-preflight`), `hf-cloud-sagemaker-production-defaults` (`skills/hf-cloud-sagemaker-production-defaults`), `hf-cloud-serving-image-selection` (`skills/hf-cloud-serving-image-selection`), `hf-mem` (`skills/hf-mem`), `huggingface-datasets` (`skills/huggingface-datasets`), `huggingface-gradio` (`skills/huggingface-gradio`), `huggingface-lora-space-builder` (`skills/huggingface-lora-space-builder`), `huggingface-papers` (`skills/huggingface-papers`), `huggingface-spaces` (`skills/huggingface-spaces`), `huggingface-trackio` (`skills/huggingface-trackio`), `huggingface-vision-trainer` (`skills/huggingface-vision-trainer`)

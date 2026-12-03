@@ -629,6 +629,11 @@
       "path": "skills/huggingface-trackio"
     },
     {
+      "name": "huggingface-vision-trainer",
+      "source": "huggingface-skills",
+      "path": "skills/huggingface-vision-trainer"
+    },
+    {
       "name": "idea-refine",
       "source": "addyosmani-agent-skills",
       "path": "skills/idea-refine"

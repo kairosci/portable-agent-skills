@@ -23,7 +23,7 @@ Check whether a skill can be discovered and followed by clients that implement t
 From the repository root, run:
 
 ```bash
-python3 scripts/validate_portability.py skills --expected-count 150
+python3 scripts/validate_portability.py skills --expected-count 200
 ```
 
 Review every finding. Keep `SKILL.md` frontmatter within the Agent Skills fields, use a `name` that matches its directory, and make any external tool or service dependency explicit. Provider-specific files may be retained as optional adapters when the portable skill body does not depend on them.
